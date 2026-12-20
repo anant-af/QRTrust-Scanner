@@ -90,7 +90,7 @@ Start the frontend:
 ```bash
 npm run dev
 ```
-Open [http://localhost:5173](http://localhost:5173) in your browser. (Append `/?intro=true` to replay the 3D entrance transition.)
+Open the local URL printed by Vite in your terminal (by default `http://localhost:<port>`). Append `/?intro=true` to replay the 3D entrance transition.
 
 ---
 
