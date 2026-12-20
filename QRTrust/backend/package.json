@@ -1,0 +1,29 @@
+{
+  "name": "qrtrust-backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "QRTrust backend: context-aware QR security API (URL, UPI, TEXT)",
+  "main": "server.js",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "create-admin": "node scripts/createAdmin.js",
+    "test": "node --test --test-concurrency=1",
+    "test:mongo": "node scripts/testMongo.js"
+  },
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "ipaddr.js": "^2.2.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.9.5"
+  }
+}

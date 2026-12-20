@@ -1,0 +1,210 @@
+/* ==========================================================================
+   UI COMPONENTS STYLES
+   These map to the design tokens defined in index.css
+   ========================================================================== */
+
+/* Buttons */
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 0.5rem 1.125rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  letter-spacing: 0.03em;
+  transition: var(--transition-fast);
+  border: 1px solid transparent;
+  outline: none;
+  cursor: pointer;
+}
+
+.btn:focus-visible {
+  box-shadow: 0 0 0 2px var(--color-bg-base), 0 0 0 4px var(--color-brand);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Button Variants */
+.btn-primary {
+  background: var(--color-brand);
+  color: #000000;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border: 1px solid var(--color-brand);
+}
+.btn-primary:hover {
+  background: var(--color-brand-hover);
+  color: #000000;
+  box-shadow: 0 0 22px var(--color-brand-glow);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: var(--color-bg-surface-hover);
+  color: var(--color-text-primary);
+  border-color: var(--color-border-strong);
+}
+.btn-secondary:hover {
+  background: var(--color-bg-surface);
+  border-color: var(--color-text-secondary);
+}
+
+.btn-danger {
+  background: transparent;
+  color: var(--color-danger);
+  border-color: var(--color-danger);
+}
+.btn-danger:hover {
+  background: var(--color-danger-bg);
+  box-shadow: 0 0 16px var(--color-danger-glow);
+}
+
+.btn-outline {
+  background: #000000;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.btn-outline:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--color-brand);
+  color: var(--color-brand);
+  box-shadow: 0 0 12px rgba(152, 227, 0, 0.2);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--color-text-secondary);
+}
+.btn-ghost:hover {
+  background: var(--color-bg-surface-hover);
+  color: var(--color-text-primary);
+}
+
+/* Button Sizes */
+.btn-sm { padding: var(--space-1) var(--space-3); font-size: 0.75rem; }
+.btn-md { padding: 0.5rem 1.125rem; font-size: 0.8125rem; }
+.btn-lg { padding: 0.65rem 1.5rem; font-size: 0.9375rem; }
+
+/* Cards */
+.card {
+  position: relative;
+  border-radius: var(--radius-sm);
+  padding: var(--space-6);
+  transition: var(--transition-normal);
+}
+
+.card-surface {
+  background: #080808;
+  border: 1px solid var(--color-border-subtle);
+  box-shadow: var(--shadow-md);
+}
+
+.card-glass {
+  background: rgba(10, 10, 10, 0.85);
+  backdrop-filter: var(--blur-glass);
+  -webkit-backdrop-filter: var(--blur-glass);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: var(--shadow-glass);
+}
+
+.card-bordered {
+  background: #000000;
+  border: 1px solid var(--color-border-strong);
+}
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem 0.5rem;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1px solid transparent;
+}
+
+.badge-safe {
+  background: var(--color-safe-bg);
+  color: var(--color-safe);
+  border-color: rgba(16, 185, 129, 0.2);
+}
+.badge-warning {
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+  border-color: rgba(245, 158, 11, 0.2);
+}
+.badge-danger {
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+  border-color: rgba(239, 68, 68, 0.2);
+}
+.badge-unknown {
+  background: var(--color-unknown-bg);
+  color: var(--color-unknown);
+  border-color: rgba(100, 116, 139, 0.2);
+}
+.badge-brand {
+  background: rgba(152, 227, 0, 0.1);
+  color: var(--color-brand);
+  border-color: rgba(152, 227, 0, 0.3);
+}
+
+/* Inputs */
+.input-wrapper {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: var(--space-4);
+}
+
+.input-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-2);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.input-field {
+  background: var(--color-bg-base);
+  border: 1px solid var(--color-border-strong);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  transition: var(--transition-fast);
+  box-shadow: var(--shadow-inner);
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: var(--color-brand);
+  box-shadow: 0 0 0 2px var(--color-brand-glow);
+}
+
+.input-error {
+  border-color: var(--color-danger);
+}
+
+.input-error-msg {
+  color: var(--color-danger);
+  font-size: 0.75rem;
+  margin-top: var(--space-1);
+}
+  
+.table-row-hover:hover { background-color: var(--color-bg-surface-hover) !important; cursor: pointer; } 

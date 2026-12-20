@@ -1,0 +1,474 @@
+
+> qr-trust-frontend@0.0.0 lint
+> oxlint
+
+
+  ! eslint(no-unused-vars): Parameter 'error' is declared but never used. Unused parameters should start with a '_'.
+    ,-[src/components/AppErrorBoundary.jsx:15:21]
+ 14 | 
+ 15 |   componentDidCatch(error, errorInfo) {
+    :                     ^^|^^
+    :                       `-- 'error' is declared here
+ 16 |     // In production, log to a secure error tracking service instead
+    `----
+  help: Consider removing this parameter.
+
+  ! eslint(no-unused-vars): Parameter 'errorInfo' is declared but never used. Unused parameters should start with a '_'.
+    ,-[src/components/AppErrorBoundary.jsx:15:28]
+ 14 | 
+ 15 |   componentDidCatch(error, errorInfo) {
+    :                            ^^^^|^^^^
+    :                                `-- 'errorInfo' is declared here
+ 16 |     // In production, log to a secure error tracking service instead
+    `----
+  help: Consider removing this parameter.
+
+  ! eslint(no-unused-vars): Catch parameter 'e' is caught but never used.
+    ,-[src/services/scanService.js:18:12]
+ 17 |     };
+ 18 |   } catch (e) {
+    :            |
+    :            `-- 'e' is declared here
+ 19 |     return null;
+    `----
+  help: Consider handling this error.
+
+  ! eslint(no-unused-vars): Catch parameter 'e' is caught but never used.
+    ,-[src/services/scanService.js:47:14]
+ 46 |       isUrl = urlObj.protocol.startsWith('http');
+ 47 |     } catch (e) {
+    :              |
+    :              `-- 'e' is declared here
+ 48 |       isUrl = false;
+    `----
+  help: Consider handling this error.
+
+  ! eslint(no-unused-vars): Catch parameter 'e' is caught but never used.
+     ,-[src/services/scanService.js:152:16]
+ 151 |         }
+ 152 |       } catch (e) {
+     :                |
+     :                `-- 'e' is declared here
+ 153 |         // ignore
+     `----
+  help: Consider handling this error.
+
+  ! eslint(no-unused-vars): Catch parameter 'e' is caught but never used.
+    ,-[src/services/authService.js:76:14]
+ 75 |       await api.post('/auth/logout');
+ 76 |     } catch (e) {
+    :              |
+    :              `-- 'e' is declared here
+ 77 |       // Ignore network errors on logout
+    `----
+  help: Consider handling this error.
+
+  ! eslint(no-unused-vars): Catch parameter 'e' is caught but never used.
+    ,-[src/services/reportService.js:11:14]
+ 10 |       return JSON.parse(data);
+ 11 |     } catch (e) {
+    :              |
+    :              `-- 'e' is declared here
+ 12 |       return [];
+    `----
+  help: Consider handling this error.
+
+  ! eslint(no-unused-vars): Catch parameter 'err' is caught but never used.
+    ,-[src/services/reportService.js:71:22]
+ 70 |               resolve(newReport);
+ 71 |             } catch (err) {
+    :                      ^|^
+    :                       `-- 'err' is declared here
+ 72 |               reject({ message: "Failed to submit report." });
+    `----
+  help: Consider handling this error.
+
+  ! eslint(no-unused-vars): Catch parameter '_e' is caught but never used.
+    ,-[src/pages/Scanner.jsx:75:57]
+ 74 |     if (html5QrCodeRef.current && html5QrCodeRef.current.isScanning) {
+ 75 |       try { html5QrCodeRef.current.pause(true); } catch(_e) {}
+    :                                                         ^|
+    :                                                          `-- '_e' is declared here
+ 76 |     }
+    `----
+  help: Consider handling this error.
+
+  ! react(purity): Cannot call impure function during render
+    ,-[src/components/3d/ParticleField.jsx:13:21]
+ 12 |     for (let i = 0; i < count; i++) {
+ 13 |       pos[i * 3] = (Math.random() - 0.5) * spread;     // x
+    :                     ^^^^^^|^^^^^^
+    :                           `-- Cannot call impure function
+ 14 |       pos[i * 3 + 1] = (Math.random() - 0.5) * spread; // y
+    `----
+  help: `Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component re-renders
+  note: React Compiler skipped optimizing this component or hook. Additional guidance: https://react.dev/reference/eslint-plugin-react-hooks/lints/purity
+
+  ! react(purity): Cannot call impure function during render
+    ,-[src/components/3d/ParticleField.jsx:14:25]
+ 13 |       pos[i * 3] = (Math.random() - 0.5) * spread;     // x
+ 14 |       pos[i * 3 + 1] = (Math.random() - 0.5) * spread; // y
+    :                         ^^^^^^|^^^^^^
+    :                               `-- Cannot call impure function
+ 15 |       pos[i * 3 + 2] = (Math.random() - 0.5) * spread; // z
+    `----
+  help: `Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component re-renders
+  note: React Compiler skipped optimizing this component or hook. Additional guidance: https://react.dev/reference/eslint-plugin-react-hooks/lints/purity
+
+  ! react(purity): Cannot call impure function during render
+    ,-[src/components/3d/ParticleField.jsx:15:25]
+ 14 |       pos[i * 3 + 1] = (Math.random() - 0.5) * spread; // y
+ 15 |       pos[i * 3 + 2] = (Math.random() - 0.5) * spread; // z
+    :                         ^^^^^^|^^^^^^
+    :                               `-- Cannot call impure function
+ 16 |       ph[i] = Math.random() * Math.PI * 2;             // phase
+    `----
+  help: `Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component re-renders
+  note: React Compiler skipped optimizing this component or hook. Additional guidance: https://react.dev/reference/eslint-plugin-react-hooks/lints/purity
+
+  ! react(purity): Cannot call impure function during render
+    ,-[src/components/3d/ParticleField.jsx:16:15]
+ 15 |       pos[i * 3 + 2] = (Math.random() - 0.5) * spread; // z
+ 16 |       ph[i] = Math.random() * Math.PI * 2;             // phase
+    :               ^^^^^^|^^^^^^
+    :                     `-- Cannot call impure function
+ 17 |     }
+    `----
+  help: `Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component re-renders
+  note: React Compiler skipped optimizing this component or hook. Additional guidance: https://react.dev/reference/eslint-plugin-react-hooks/lints/purity
+
+  ! eslint(no-unused-vars): Parameter 'isSafe' is declared but never used. Unused parameters should start with a '_'.
+   ,-[src/components/result/TextResult.jsx:5:38]
+ 4 | 
+ 5 | export const TextResult = ({ result, isSafe, onReport }) => {
+   :                                      ^^^|^^
+   :                                         `-- 'isSafe' is declared here
+ 6 |   const handleCopyText = () => {
+   `----
+  help: Consider removing this parameter.
+
+  ! eslint(no-unused-vars): Catch parameter 'e' is caught but never used.
+    ,-[src/pages/Result.jsx:33:14]
+ 32 |       window.open(url.href, '_blank', 'noopener,noreferrer');
+ 33 |     } catch (e) {
+    :              |
+    :              `-- 'e' is declared here
+ 34 |       console.error('Invalid URL format');
+    `----
+  help: Consider handling this error.
+
+  ! eslint(no-unused-vars): Parameter 'isSafe' is declared but never used. Unused parameters should start with a '_'.
+   ,-[src/components/result/UrlResult.jsx:6:56]
+ 5 | 
+ 6 | export const UrlResult = ({ result, handleOpenPayload, isSafe, onReport }) => {
+   :                                                        ^^^|^^
+   :                                                           `-- 'isSafe' is declared here
+ 7 |   const { 
+   `----
+  help: Consider removing this parameter.
+
+  ! react(set-state-in-effect): Calling setState synchronously within an effect can trigger cascading renders
+    ,-[src/components/3d/TrustLensScene.jsx:24:5]
+ 21 | 
+ 22 |   useEffect(() => {
+    :   ^^^^|^^^^
+    :       `-- This is the containing effect
+ 23 |     const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+ 24 |     setReducedMotion(mediaQuery.matches);
+    :     ^^^^^^^^|^^^^^^^
+    :             `-- Avoid calling setState() directly within an effect
+ 25 |     
+    `----
+  help: Effects should synchronize React with external systems. Calling setState synchronously inside an effect starts another render and is usually unnecessary. Derive the value during render, initialize state directly, or update it from the event that caused the change. Use an effect only when synchronizing with an external system.
+  note: React Compiler skipped optimizing this component or hook. Additional guidance: https://react.dev/reference/eslint-plugin-react-hooks/lints/set-state-in-effect
+
+  ! eslint(no-unused-vars): Parameter 'isSafe' is declared but never used. Unused parameters should start with a '_'.
+   ,-[src/components/result/UnknownResult.jsx:5:60]
+ 4 | 
+ 5 | export const UnknownResult = ({ result, handleOpenPayload, isSafe, onReport }) => {
+   :                                                            ^^^|^^
+   :                                                               `-- 'isSafe' is declared here
+ 6 |   return (
+   `----
+  help: Consider removing this parameter.
+
+  ! eslint(no-unused-vars): Parameter 'isSafe' is declared but never used. Unused parameters should start with a '_'.
+   ,-[src/components/result/UpiResult.jsx:5:56]
+ 4 | 
+ 5 | export const UpiResult = ({ result, handleOpenPayload, isSafe, onReport }) => {
+   :                                                        ^^^|^^
+   :                                                           `-- 'isSafe' is declared here
+ 6 |   return (
+   `----
+  help: Consider removing this parameter.
+
+  ! eslint(no-unused-vars): Variable 'updateSW' is declared but never used. Unused variables should start with a '_'.
+   ,-[src/main.jsx:7:7]
+ 6 | 
+ 7 | const updateSW = registerSW({
+   :       ^^^^|^^^
+   :           `-- 'updateSW' is declared here
+ 8 |   onNeedRefresh() {
+   `----
+  help: Consider removing this declaration.
+
+  ! eslint(no-unused-vars): Parameter 'isSafe' is declared but never used. Unused parameters should start with a '_'.
+   ,-[src/components/result/WifiResult.jsx:5:38]
+ 4 | 
+ 5 | export const WifiResult = ({ result, isSafe, onReport }) => {
+   :                                      ^^^|^^
+   :                                         `-- 'isSafe' is declared here
+ 6 |   const handleCopyPassword = () => {
+   `----
+  help: Consider removing this parameter.
+
+  ! react(only-export-components): Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.
+    ,-[src/contexts/AuthContext.jsx:47:14]
+ 46 | 
+ 47 | export const useAuth = () => useContext(AuthContext);
+    :              ^^^^^^^
+    `----
+
+  ! eslint(no-unused-vars): Identifier 'ShieldCheck' is imported but never used.
+   ,-[src/components/result/ResultComponents.jsx:2:10]
+ 1 | import React from 'react';
+ 2 | import { ShieldCheck, ShieldAlert, AlertOctagon, ArrowLeft } from 'lucide-react';
+   :          ^^^^^|^^^^^
+   :               `-- 'ShieldCheck' is imported here
+ 3 | import { Card, Button, Badge } from '../ui';
+   `----
+  help: Consider removing this import.
+
+  ! eslint(no-unused-vars): Identifier 'ShieldAlert' is imported but never used.
+   ,-[src/components/result/ResultComponents.jsx:2:23]
+ 1 | import React from 'react';
+ 2 | import { ShieldCheck, ShieldAlert, AlertOctagon, ArrowLeft } from 'lucide-react';
+   :                       ^^^^^|^^^^^
+   :                            `-- 'ShieldAlert' is imported here
+ 3 | import { Card, Button, Badge } from '../ui';
+   `----
+  help: Consider removing this import.
+
+  ! eslint(no-unused-vars): Identifier 'AlertOctagon' is imported but never used.
+   ,-[src/components/result/ResultComponents.jsx:2:36]
+ 1 | import React from 'react';
+ 2 | import { ShieldCheck, ShieldAlert, AlertOctagon, ArrowLeft } from 'lucide-react';
+   :                                    ^^^^^^|^^^^^
+   :                                          `-- 'AlertOctagon' is imported here
+ 3 | import { Card, Button, Badge } from '../ui';
+   `----
+  help: Consider removing this import.
+
+  ! eslint(no-unused-vars): Identifier 'ArrowLeft' is imported but never used.
+   ,-[src/components/result/ResultComponents.jsx:2:50]
+ 1 | import React from 'react';
+ 2 | import { ShieldCheck, ShieldAlert, AlertOctagon, ArrowLeft } from 'lucide-react';
+   :                                                  ^^^^|^^^^
+   :                                                      `-- 'ArrowLeft' is imported here
+ 3 | import { Card, Button, Badge } from '../ui';
+   `----
+  help: Consider removing this import.
+
+  ! eslint(no-unused-vars): Identifier 'Card' is imported but never used.
+   ,-[src/components/result/ResultComponents.jsx:3:10]
+ 2 | import { ShieldCheck, ShieldAlert, AlertOctagon, ArrowLeft } from 'lucide-react';
+ 3 | import { Card, Button, Badge } from '../ui';
+   :          ^^|^
+   :            `-- 'Card' is imported here
+ 4 | import { TrustLensScene, SecurityCore, ScanBeam } from '../3d';
+   `----
+  help: Consider removing this import.
+
+  ! eslint(no-unused-vars): Identifier 'Button' is imported but never used.
+   ,-[src/components/result/ResultComponents.jsx:3:16]
+ 2 | import { ShieldCheck, ShieldAlert, AlertOctagon, ArrowLeft } from 'lucide-react';
+ 3 | import { Card, Button, Badge } from '../ui';
+   :                ^^^|^^
+   :                   `-- 'Button' is imported here
+ 4 | import { TrustLensScene, SecurityCore, ScanBeam } from '../3d';
+   `----
+  help: Consider removing this import.
+
+  ! eslint(no-unused-vars): Identifier 'useNavigate' is imported but never used.
+   ,-[src/components/result/ResultComponents.jsx:5:10]
+ 4 | import { TrustLensScene, SecurityCore, ScanBeam } from '../3d';
+ 5 | import { useNavigate } from 'react-router-dom';
+   :          ^^^^^|^^^^^
+   :               `-- 'useNavigate' is imported here
+ 6 | 
+   `----
+  help: Consider removing this import.
+
+  ! react(only-export-components): Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.
+   ,-[src/components/result/ResultComponents.jsx:8:3]
+ 7 | export { 
+ 8 |   getRiskProps, RiskCard, RiskIndicator, SecurityBadge, EvidenceList, 
+   :   ^^^^^^^^^^^^
+ 9 |   ContextMismatchCard, ActionPolicy, DestinationCard, RedirectTimeline, UPIPayeeCard 
+   `----
+
+  ! react(only-export-components): Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.
+    ,-[src/contexts/ToastContext.jsx:52:14]
+ 51 | 
+ 52 | export const useToast = () => {
+    :              ^^^^^^^^
+ 53 |   const context = useContext(ToastContext);
+    `----
+
+  ! eslint(no-unused-vars): Identifier 'ArrowRight' is imported but never used.
+   ,-[src/pages/Reports.jsx:2:30]
+ 1 | import React, { useState, useEffect } from 'react';
+ 2 | import { ShieldAlert, Clock, ArrowRight, Search, FileWarning, CheckCircle, XCircle, Loader } from 'lucide-react';
+   :                              ^^^^^|^^^^
+   :                                   `-- 'ArrowRight' is imported here
+ 3 | import { useNavigate } from 'react-router-dom';
+   `----
+  help: Consider removing this import.
+
+  ! react(immutability): Cannot access variable while it is being initialized
+    ,-[src/pages/Reports.jsx:43:5]
+ 42 |   useEffect(() => {
+ 43 |     fetchReports();
+    :     ^^^^^^|^^^^^
+    :           `-- `fetchReports` is read during its own initialization
+ 44 |   }, []);
+    `----
+  help: `fetchReports` is read while its declaration is still being initialized. Move the access after initialization. For a recursive callback, use a named function expression or restructure the callback so it does not capture itself during initialization
+  note: React Compiler skipped optimizing this component or hook. Additional guidance: https://react.dev/reference/eslint-plugin-react-hooks/lints/immutability
+
+  ! react-hooks(exhaustive-deps): React Hook useEffect has a missing dependency: 'fetchReports'
+    ,-[src/pages/Reports.jsx:44:6]
+ 42 |   useEffect(() => {
+ 43 |     fetchReports();
+    :     ^^^^^^|^^^^^
+    :           `-- useEffect uses `fetchReports` here
+ 44 |   }, []);
+    :      ^^
+ 45 | 
+    `----
+  help: Either include it or remove the dependency array.
+
+  ! eslint(no-unused-vars): Variable 'StatusIcon' is declared but never used. Unused variables should start with a '_'.
+   ,-[src/pages/AdminHealth.jsx:7:7]
+ 6 | 
+ 7 | const StatusIcon = ({ status }) => {
+   :       ^^^^^|^^^^
+   :            `-- 'StatusIcon' is declared here
+ 8 |   switch (status) {
+   `----
+  help: Consider removing this declaration.
+
+  ! react(set-state-in-effect): Calling setState synchronously within an effect can trigger cascading renders
+    ,-[src/pages/AdminHealth.jsx:50:5]
+ 48 | 
+ 49 |   useEffect(() => {
+    :   ^^^^|^^^^
+    :       `-- This is the containing effect
+ 50 |     fetchHealth();
+    :     ^^^^^|^^^^^
+    :          `-- Avoid calling setState() directly within an effect
+ 51 |   }, [fetchHealth]);
+    `----
+  help: Effects should synchronize React with external systems. Calling setState synchronously inside an effect starts another render and is usually unnecessary. Derive the value during render, initialize state directly, or update it from the event that caused the change. Use an effect only when synchronizing with an external system.
+  note: React Compiler skipped optimizing this component or hook. Additional guidance: https://react.dev/reference/eslint-plugin-react-hooks/lints/set-state-in-effect
+
+  ! react(set-state-in-effect): Calling setState synchronously within an effect can trigger cascading renders
+    ,-[src/pages/Analysis.jsx:55:5]
+ 48 | 
+ 49 |   useEffect(() => {
+    :   ^^^^|^^^^
+    :       `-- This is the containing effect
+ 50 |     if (!payload) {
+ 51 |       navigate('/scanner', { replace: true });
+ 52 |       return;
+ 53 |     }
+ 54 | 
+ 55 |     setPipeline(getPipelineDefinition(payload));
+    :     ^^^^^|^^^^^
+    :          `-- Avoid calling setState() directly within an effect
+ 56 | 
+    `----
+  help: Effects should synchronize React with external systems. Calling setState synchronously inside an effect starts another render and is usually unnecessary. Derive the value during render, initialize state directly, or update it from the event that caused the change. Use an effect only when synchronizing with an external system.
+  note: React Compiler skipped optimizing this component or hook. Additional guidance: https://react.dev/reference/eslint-plugin-react-hooks/lints/set-state-in-effect
+
+  ! eslint(no-unused-vars): Parameter 'index' is declared but never used. Unused parameters should start with a '_'.
+    ,-[src/pages/History.jsx:30:31]
+ 29 |       <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-6)' }}>
+ 30 |         {history.map((record, index) => {
+    :                               ^^|^^
+    :                                 `-- 'index' is declared here
+ 31 |           const isDanger = record.riskLevel === 'CRITICAL' || record.riskLevel === 'HIGH' || record.riskLevel === 'DANGER';
+    `----
+  help: Consider removing this parameter.
+
+  ! react(immutability): Cannot access variable while it is being initialized
+     ,-[src/pages/History.jsx:110:5]
+ 109 |   useEffect(() => {
+ 110 |     fetchHistory();
+     :     ^^^^^^|^^^^^
+     :           `-- `fetchHistory` is read during its own initialization
+ 111 |   }, [filter]);
+     `----
+  help: `fetchHistory` is read while its declaration is still being initialized. Move the access after initialization. For a recursive callback, use a named function expression or restructure the callback so it does not capture itself during initialization
+  note: React Compiler skipped optimizing this component or hook. Additional guidance: https://react.dev/reference/eslint-plugin-react-hooks/lints/immutability
+
+  ! react-hooks(exhaustive-deps): React Hook useEffect has a missing dependency: 'fetchHistory'
+     ,-[src/pages/History.jsx:111:6]
+ 109 |   useEffect(() => {
+ 110 |     fetchHistory();
+     :     ^^^^^^|^^^^^
+     :           `-- useEffect uses `fetchHistory` here
+ 111 |   }, [filter]);
+     :      ^^^^^^^^
+ 112 | 
+     `----
+  help: Either include it or remove the dependency array.
+
+  ! react(only-export-components): Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.
+   ,-[src/components/result/SecurityComponents.jsx:6:14]
+ 5 | 
+ 6 | export const getRiskProps = (riskLevel) => {
+   :              ^^^^^^^^^^^^
+ 7 |   const level = (riskLevel || 'UNKNOWN').toUpperCase();
+   `----
+
+  ! react(set-state-in-effect): Calling setState synchronously within an effect can trigger cascading renders
+    ,-[src/pages/AdminThreats.jsx:76:5]
+ 74 | 
+ 75 |   useEffect(() => {
+    :   ^^^^|^^^^
+    :       `-- This is the containing effect
+ 76 |     fetchThreats();
+    :     ^^^^^^|^^^^^
+    :           `-- Avoid calling setState() directly within an effect
+ 77 |   }, [fetchThreats]);
+    `----
+  help: Effects should synchronize React with external systems. Calling setState synchronously inside an effect starts another render and is usually unnecessary. Derive the value during render, initialize state directly, or update it from the event that caused the change. Use an effect only when synchronizing with an external system.
+  note: React Compiler skipped optimizing this component or hook. Additional guidance: https://react.dev/reference/eslint-plugin-react-hooks/lints/set-state-in-effect
+
+  ! eslint(no-unused-vars): Catch parameter 'err' is caught but never used.
+    ,-[src/pages/AdminReports.jsx:72:14]
+ 71 |       fetchReports();
+ 72 |     } catch (err) {
+    :              ^|^
+    :               `-- 'err' is declared here
+ 73 |       alert('Failed to perform action');
+    `----
+  help: Consider handling this error.
+
+  ! react(set-state-in-effect): Calling setState synchronously within an effect can trigger cascading renders
+    ,-[src/pages/AdminReports.jsx:43:5]
+ 41 |   // Handle page resets strictly on filter/search/sort change
+ 42 |   useEffect(() => {
+    :   ^^^^|^^^^
+    :       `-- This is the containing effect
+ 43 |     setPage(1);
+    :     ^^^|^^^
+    :        `-- Avoid calling setState() directly within an effect
+ 44 |   }, [search, filter, sortBy]);
+    `----
+  help: Effects should synchronize React with external systems. Calling setState synchronously inside an effect starts another render and is usually unnecessary. Derive the value during render, initialize state directly, or update it from the event that caused the change. Use an effect only when synchronizing with an external system.
+  note: React Compiler skipped optimizing this component or hook. Additional guidance: https://react.dev/reference/eslint-plugin-react-hooks/lints/set-state-in-effect
+
+Found 44 warnings and 0 errors.
+Finished in 54ms on 51 files with 104 rules using 16 threads.

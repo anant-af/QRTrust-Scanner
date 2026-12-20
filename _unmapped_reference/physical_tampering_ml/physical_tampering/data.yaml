@@ -1,0 +1,7 @@
+path: C:/Users/raika/QRShield-LLM/physical_tampering/dataset
+train: images/train
+val: images/val
+
+names:
+  0: qr_code
+  1: tamper_evidence
